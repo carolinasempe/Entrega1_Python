@@ -1,20 +1,24 @@
 import random
-words = [
-"python",
-"programa",
-"variable",
-"funcion",
-"bucle",
-"cadena",
-"entero",
-"lista",
-]
-word = random.choice(words)
+
+categorias = {
+   
+    "lenguajes" : ["python", "javascript"], 
+    "programacion" : ["programa", "variable", "funcion", "bucle"],
+    "tipos de datos" : ["entero", "lista", "cadena"]
+
+}
 guessed = []
 attempts = 6
 score = 0
 print("¡Bienvenido al Ahorcado!")
 print()
+for clave in categorias:
+     print(f"{clave}")
+print()
+opcion = input("Ingrese una categoria: ")
+while opcion not in categorias: 
+     opcion = input("Esa opcion no es valida. Por favor ingresar otra: ")
+word = random.choice(categorias[opcion])
 while attempts > 0:
     # Mostrar progreso: letras adivinadas y guiones para las que faltan
     progress = ""
